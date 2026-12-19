@@ -53,11 +53,10 @@ def runCoreM { α } (coreM : CoreM α) : EMainM α := do
   let cancelTk? ← match timeout with
     | 0 => pure .none
     | _ => .some <$> IO.CancelToken.new
-  let coreCtx : Core.Context := {
+  let coreCtx : Core.Context := Core.Context.setOptions (options := options) {
     (← read).coreContext with
     currNamespace,
     openDecls,
-    options,
     initHeartbeats     :=  ← IO.getNumHeartbeats,
     cancelTk?,
   }
@@ -239,19 +238,20 @@ def env_add (args : Protocol.EnvAdd) : EMainM Protocol.EnvAddResult := withInher
     | .ok t => pure t
     | .error e => Protocol.throw $ .errorParse e
   let decl := if isTheorem then
-    Lean.Declaration.thmDecl <| Lean.mkTheoremValEx
-      (name := name)
-      (levelParams := levelParams)
-      (type := type)
-      (value := value)
-      (all := [])
+    Lean.Declaration.thmDecl {
+      name,
+      levelParams,
+      type,
+      value,
+      all := [],
+    }
   else
     Lean.Declaration.defnDecl <| Lean.mkDefinitionValEx
       (name := name)
       (levelParams := levelParams)
       (type := type)
       (value := value)
-      (hints := Lean.mkReducibilityHintsRegularEx 1)
+      (hints := .regular 1)
       (safety := Lean.DefinitionSafety.safe)
       (all := [])
   Lean.addDecl decl

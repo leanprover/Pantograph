@@ -39,12 +39,13 @@ def test_pickling_environment : TestM Unit := do
   let ((), _) ← runCoreM coreSrc do
     let type: Expr := .forallE `p (.sort 0) (.forallE `h (.bvar 0) (.bvar 1) .default) .default
     let value: Expr := .lam `p (.sort 0) (.lam `h (.bvar 0) (.bvar 0) .default) .default
-    let c := Declaration.thmDecl <| mkTheoremValEx
-      (name := name)
-      (levelParams := [])
-      (type := type)
-      (value := value)
-      (all := [])
+    let c := Declaration.thmDecl {
+      name,
+      levelParams := [],
+      type,
+      value,
+      all := [],
+    }
     addDecl c
     unless (← getEnv).contains name do
       throwError s!"Could not add definition {name}"
