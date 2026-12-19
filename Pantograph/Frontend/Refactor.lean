@@ -195,7 +195,10 @@ def mkProdElem (combine : Name := ``And.intro) : List Expr → MetaM Expr
     Meta.mkAppM combine #[x, r]
 
 private def mkDocComment (s : String) :=
-  mkNode ``Parser.Command.docComment #[mkAtom "/--", mkAtom s!"{s} -/"]
+  mkNode ``Parser.Command.docComment #[
+    mkAtom "/--",
+    mkNode ``Parser.Command.commentBody #[mkAtom s, mkAtom "-/"]
+  ]
 
 protected def _root_.Array.last! { α } [Inhabited α] (a : Array α) : α :=
   match h : a.size with

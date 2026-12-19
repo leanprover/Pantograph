@@ -452,7 +452,7 @@ def canSubsume? (goal src : MVarId) (srcMCtx? : Option MetavarContext := .none)
 
     let srcLCtx := (← src.getDecl).lctx
 
-    let { fvarSet := solutionFVars, .. } ← (collectFVars {} solution).addDependencies
+    let solutionFVars := (← (collectFVars {} solution).addDependencies).fvarSet
     let srcFVarIds ← srcLCtx.foldrM (init := []) λ decl acc => do
       if solution.hasExprMVar ∨ solutionFVars.contains decl.fvarId  then
         return decl.fvarId :: acc

@@ -51,7 +51,7 @@ def f : Nat → Nat := sorry
 theorem mystery (n : Nat) : f n = n := sorry
   "
   let expected := "
-/-- S1  -/
+/-- S1 -/
 def f_composite : { f : Nat → Nat // ∀ (n : Nat), f n = n } :=
   sorry
   ".trimAscii.toString

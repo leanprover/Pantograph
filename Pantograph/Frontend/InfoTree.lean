@@ -31,6 +31,7 @@ protected def Info.stx? : Info → Option Syntax
   | .ofPartialTermInfo    info => info.stx
   | .ofDelabTermInfo      info => info.stx
   | .ofErrorNameInfo      info => info.stx
+  | .ofChoiceResolutionInfo info => info.stx
 /-- Is the `Syntax` for this `Lean.Elab.Info` original, or synthetic? -/
 protected def Info.isOriginal (i : Info) : Bool :=
   match i.stx? with
@@ -167,6 +168,7 @@ partial def InfoTree.toString (t : InfoTree) (ctx?: Option Elab.ContextInfo := .
       | .ofPartialTermInfo  _ => pure "[partial_term]"
       | .ofDelabTermInfo _ => pure "[delab_term]"
       | .ofErrorNameInfo _ => pure "[error_name]"
+      | .ofChoiceResolutionInfo _ => pure "[choice_resolution]"
       let children ← children.toList.mapM λ t' => do
         t'.toString ctx options (indent := indent + 1)
       let children := String.join children
